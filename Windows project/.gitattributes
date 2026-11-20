@@ -1,0 +1,4 @@
+# Keep the app file byte for byte as committed (as Carpe Diem's): Git on Windows would rewrite its line endings.
+*.html -text
+*.js -text
+*.json -text
