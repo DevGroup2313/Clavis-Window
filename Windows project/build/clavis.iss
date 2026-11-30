@@ -13,7 +13,7 @@
 ;   %LOCALAPPDATA%\Clavis\backups\setup-<date and time>
 
 #ifndef AppVersion
-  #define AppVersion "163"
+  #define AppVersion "164"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\dist_installed\Clavis"
@@ -59,6 +59,23 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 [Icons]
 Name: "{userprograms}\Clavis"; Filename: "{app}\Clavis.exe"; WorkingDir: "{app}"; Comment: "Clavis, build {#AppVersion}"
 Name: "{userdesktop}\Clavis"; Filename: "{app}\Clavis.exe"; WorkingDir: "{app}"; Comment: "Clavis, build {#AppVersion}"; Tasks: desktopicon
+
+[Registry]
+; build 164: Windows lists Clavis among its web browsers (Settings, Default apps); the app writes the same at every start
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis"; ValueType: string; ValueName: ""; ValueData: "Clavis"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\Clavis.exe"",0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Clavis.exe"""
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Clavis"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Clavis: search, browse and keep, on this computer"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: """{app}\Clavis.exe"",0"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities\URLAssociations"; ValueType: string; ValueName: "http"; ValueData: "ClavisURL"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities\URLAssociations"; ValueType: string; ValueName: "https"; ValueData: "ClavisURL"
+Root: HKCU; Subkey: "Software\Clients\StartMenuInternet\Clavis\Capabilities\StartMenu"; ValueType: string; ValueName: "StartMenuInternet"; ValueData: "Clavis"
+Root: HKCU; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Clavis"; ValueData: "Software\Clients\StartMenuInternet\Clavis\Capabilities"; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\ClavisURL"; ValueType: string; ValueName: ""; ValueData: "Clavis link"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\ClavisURL"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\ClavisURL\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\Clavis.exe"",0"
+Root: HKCU; Subkey: "Software\Classes\ClavisURL\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Clavis.exe"" ""%1"""
 
 [Run]
 Filename: "{app}\Clavis.exe"; Description: "{cm:LaunchProgram,Clavis}"; Flags: nowait postinstall skipifsilent
