@@ -13,7 +13,7 @@
 ;   %LOCALAPPDATA%\Clavis\backups\setup-<date and time>
 
 #ifndef AppVersion
-  #define AppVersion "215"
+  #define AppVersion "216"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\dist_installed\Clavis"
